@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarKGear — Luxury Sport & Lifestyle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-light: #d4af37;
+    --white: #ffffff;
+    --off-white: #f5f3ef;
+    --gray: #888;
+    --light-gray: #e0ddd5;
+    --font-heading: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Georgia', 'Times New Roman', serif;
+    --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+  /* ─── Navigation ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 48px;
+    height: 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 80%, transparent 100%);
+    transition: background 0.4s var(--transition);
+  }
+  .nav.scrolled { background: rgba(10,10,10,0.98); }
+  .nav-logo {
+    font-family: var(--font-heading);
+    font-size: 28px; font-weight: 700; letter-spacing: 6px;
+    color: var(--gold); text-transform: uppercase; text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-icons { display: flex; gap: 20px; }
+  .nav-icons svg { width: 20px; height: 20px; fill: none; stroke: var(--white); stroke-width: 1.5; cursor: pointer; transition: stroke 0.3s; }
+  .nav-icons svg:hover { stroke: var(--gold); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+
+  /* ─── Hero ─── */
+  .hero {
+    position: relative; height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=85') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 0.1s linear;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.4) 50%, rgba(10,10,10,0.7) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; text-align: center; padding: 0 24px;
+    animation: heroFadeIn 1.5s var(--transition) forwards;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    font-size: 12px; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 700; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--light-gray); max-width: 600px; margin: 0 auto 40px;
+    letter-spacing: 1px;
+  }
+  .btn {
+    display: inline-block; padding: 16px 48px;
+    font-family: var(--font-body); font-size: 12px; letter-spacing: 4px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.4s var(--transition); cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--white); margin-left: 16px;
+  }
+  .btn-outline:hover { background: var(--white); color: var(--black); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--white); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    animation: float 2s ease-in-out infinite; cursor: pointer;
+  }
+  @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  .hero-scroll svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  /* ─── Promo Banner ─── */
+  .promo-banner {
+    position: relative; height: 90vh; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 0 80px;
+  }
+  .promo-bg {
+    position: absolute; inset: 0;
+    transform: scale(1.05);
+  }
+  .promo-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,0.75) 100%);
+  }
+  .promo-content { position: relative; z-index: 2; max-width: 700px; }
+  .promo-content .section-label::before { background: var(--gold); }
+  .promo-title {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .promo-title em { font-style: italic; color: var(--gold); }
+  .promo-desc {
+    color: var(--light-gray); font-size: 16px; line-height: 1.8;
+    margin-bottom: 36px; max-width: 560px;
+  }
+  .promo-specs {
+    display: flex; gap: 40px; margin-bottom: 40px;
+  }
+  .promo-spec strong {
+    font-family: var(--font-heading);
+    font-size: 28px; color: var(--gold); display: block;
+  }
+  .promo-spec span {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .promo-content .btn-outline {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .promo-content .btn-outline:hover {
+    background: var(--gold); color: var(--black);
+  }
+  @media (max-width: 768px) {
+    .promo-banner { padding: 0 24px; height: auto; min-height: 85vh; }
+    .promo-specs { gap: 20px; flex-wrap: wrap; }
+    .promo-spec strong { font-size: 22px; }
+  }
+
+  /* ─── Sections General ─── */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    position: relative; display: inline-block;
+  }
+  .section-label::before {
+    content: ''; position: absolute; top: 50%; right: calc(100% + 16px);
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .section-desc {
+    color: var(--gray); max-width: 560px; font-size: 15px; line-height: 1.8;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  /* ─── Fade-in Scroll Animations ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-left {
+    opacity: 0; transform: translateX(-60px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+  .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+  .fade-in-right {
+    opacity: 0; transform: translateX(60px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+  .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── Category Grid ─── */
+  .categories { background: var(--charcoal); }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    margin-top: 60px;
+  }
+  .cat-card {
+    position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer;
+  }
+  .cat-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s var(--transition);
+  }
+  .cat-card:hover img { transform: scale(1.08); }
+  .cat-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.1) 60%, transparent 100%);
+    transition: background 0.4s;
+  }
+  .cat-card:hover .cat-card-overlay { background: linear-gradient(0deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.2) 60%, transparent 100%); }
+  .cat-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 24px;
+  }
+  .cat-card-info h3 {
+    font-family: var(--font-heading); font-size: 22px; font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cat-card-info p { font-size: 12px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── Products ─── */
+  .products { background: var(--black); }
+  .product-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 60px;
+  }
+  .product-card {
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .product-card-img {
+    position: relative; overflow: hidden; aspect-ratio: 3/4;
+    background: var(--charcoal);
+  }
+  .product-card-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s var(--transition);
+  }
+  .product-card:hover .product-card-img img { transform: scale(1.08); }
+  .product-card .badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--gold); color: var(--black);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 14px; font-weight: 600;
+  }
+  .product-card-actions {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    display: flex; gap: 8px; opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s var(--transition);
+  }
+  .product-card:hover .product-card-actions { opacity: 1; transform: translateY(0); }
+  .product-card-actions a {
+    flex: 1; text-align: center; padding: 12px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .product-card-actions .act-primary { background: var(--gold); color: var(--black); }
+  .product-card-actions .act-primary:hover { background: var(--gold-light); }
+  .product-card-actions .act-secondary { background: rgba(255,255,255,0.15); color: var(--white); backdrop-filter: blur(8px); }
+  .product-card-actions .act-secondary:hover { background: rgba(255,255,255,0.3); }
+  .product-card-info {
+    padding: 20px 0 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .product-card-info h4 {
+    font-family: var(--font-heading); font-size: 18px; font-weight: 500;
+  }
+  .product-card-info .price {
+    font-family: var(--font-heading); font-size: 18px; color: var(--gold);
+    font-style: italic;
+  }
+  .product-card-info .desc {
+    font-size: 13px; color: var(--gray); margin-top: 4px;
+  }
+
+  /* ─── Brand Story ─── */
+  .story {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 80px; padding: 0;
+  }
+  .story-image {
+    height: 100%; min-height: 600px;
+    background: url('https://images.unsplash.com/photo-1576678927484-cc907957088c?w=1000&q=85') center/cover no-repeat;
+  }
+  .story-content { padding: 120px 80px 120px 0; }
+  .story-content .section-title { font-size: clamp(28px, 3.5vw, 44px); }
+  .story-content p {
+    color: var(--gray); font-size: 15px; line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .story-signature {
+    font-family: var(--font-heading); font-style: italic;
+    color: var(--gold); font-size: 18px; margin-top: 32px;
+  }
+
+  /* ─── Features ─── */
+  .features { background: var(--black); text-align: center; }
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+    margin-top: 60px;
+  }
+  .feat-card { padding: 40px 24px; border: 1px solid rgba(201,168,76,0.15); transition: all 0.4s; }
+  .feat-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .feat-icon { margin-bottom: 24px; }
+  .feat-icon svg { width: 40px; height: 40px; stroke: var(--gold); fill: none; stroke-width: 1.2; }
+  .feat-card h3 {
+    font-family: var(--font-heading); font-size: 20px; font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .feat-card p { font-size: 14px; color: var(--gray); line-height: 1.8; }
+
+  /* ─── Testimonials ─── */
+  .testimonials {
+    background: var(--charcoal); text-align: center; overflow: hidden;
+  }
+  .testimonial-track {
+    display: flex; transition: transform 0.6s var(--transition); margin-top: 60px;
+  }
+  .testimonial-slide {
+    min-width: 100%; padding: 0 120px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 20px; letter-spacing: 4px; margin-bottom: 24px; }
+  .testimonial-text {
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic; line-height: 1.6;
+    max-width: 800px; margin: 0 auto 32px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .testimonial-author img {
+    width: 48px; height: 48px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--gold);
+  }
+  .testimonial-author strong { font-family: var(--font-heading); font-size: 16px; display: block; }
+  .testimonial-author span { font-size: 12px; color: var(--gray); }
+  .testimonial-dots {
+    display: flex; justify-content: center; gap: 10px; margin-top: 40px;
+  }
+  .testimonial-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid var(--gold); background: transparent;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .testimonial-dot.active { background: var(--gold); }
+
+  /* ─── Newsletter ─── */
+  .newsletter {
+    background: linear-gradient(135deg, var(--charcoal), var(--black));
+    text-align: center; padding: 100px 48px;
+  }
+  .newsletter-form {
+    display: flex; max-width: 500px; margin: 40px auto 0;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .newsletter-form input {
+    flex: 1; padding: 16px 24px;
+    background: transparent; border: none;
+    color: var(--white); font-family: var(--font-body);
+    font-size: 14px; outline: none;
+  }
+  .newsletter-form input::placeholder { color: var(--gray); }
+  .newsletter-form button {
+    padding: 16px 32px;
+    background: var(--gold); color: var(--black);
+    border: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 600;
+    transition: background 0.3s;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); }
+
+  /* ─── Footer ─── */
+  footer {
+    background: var(--black);
+    padding: 80px 48px 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+  }
+  .footer-brand .nav-logo { font-size: 24px; }
+  .footer-brand p {
+    color: var(--gray); font-size: 14px; margin-top: 20px; max-width: 320px;
+  }
+  .footer-social { display: flex; gap: 16px; margin-top: 24px; }
+  .footer-social a {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+  .footer-social svg { width: 16px; height: 16px; stroke: var(--white); fill: none; stroke-width: 1.5; }
+  footer h4 {
+    font-family: var(--font-heading); font-size: 14px;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul a {
+    color: var(--gray); text-decoration: none; font-size: 14px;
+    transition: color 0.3s;
+  }
+  footer ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1280px; margin: 60px auto 0; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--gray);
+  }
+
+  /* ─── Mobile ─── */
+  @media (max-width: 1024px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .story { grid-template-columns: 1fr; }
+    .story-image { min-height: 400px; }
+    .story-content { padding: 60px 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 80px 24px; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .testimonial-slide { padding: 0 24px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { width: 100%; }
+    .hero-title { font-size: 40px; }
+    .btn-outline { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">StarK<span>Gear</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#story">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter">Contact</a></li>
+  </ul>
+  <div class="nav-icons">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <div class="hamburger" onclick="document.getElementById('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">New Season</p>
+    <h1 class="hero-title">Elevate Your<br><em>Performance</em></h1>
+    <p class="hero-sub">Luxury sportswear engineered for the uncompromising. Where precision meets presence.</p>
+    <div>
+      <a href="#products" class="btn btn-primary">Explore Collection</a>
+      <a href="#story" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+<!-- ─── Categories ─── -->
+<section class="categories" id="categories">
+  <div class="container">
+    <p class="section-label fade-in">Curated Selection</p>
+    <h2 class="section-title fade-in">Collections</h2>
+    <div class="cat-grid">
+      <div class="cat-card fade-in">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=85" alt="Premium Equipment">
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-info">
+          <h3>Premium Equipment</h3>
+          <p>Commercial-grade fitness machines</p>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=600&q=85" alt="Cardio Equipment">
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-info">
+          <h3>Cardio Machines</h3>
+          <p>Treadmills · Bikes · Ellipticals</p>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=85" alt="Strength Training">
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-info">
+          <h3>Strength Training</h3>
+          <p>Free weights · Cables · Benches</p>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=85" alt="Lifestyle">
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-info">
+          <h3>Apparel</h3>
+          <p>Performance wear & lifestyle</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Products ─── -->
+<section class="products" id="products">
+  <div class="container">
+    <p class="section-label fade-in">Best Sellers</p>
+    <h2 class="section-title fade-in">Featured Products</h2>
+    <div class="product-grid">
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85" alt="StarKGear Pro Runner Treadmill">
+          <span class="badge">⭐ Featured</span>
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Pro Runner Treadmill</h4>
+            <p class="desc">Commercial-grade · 22" touchscreen · 0-22% incline</p>
+          </div>
+          <span class="price">$5,990</span>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=85" alt="Apex Training Jacket">
+          <span class="badge">New</span>
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Apex Training Jacket</h4>
+            <p class="desc">Engineered mesh & merino wool</p>
+          </div>
+          <span class="price">$340</span>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1517344884509-a0c97ec11bcc?w=600&q=85" alt="StarKGear Smart Bike">
+          <span class="badge">New</span>
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Smart Spin Bike</h4>
+            <p class="desc">Magnetic resistance · Zwift compatible · Carbon belt</p>
+          </div>
+          <span class="price">$3,490</span>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600&q=85" alt="Forge Performance Tee">
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Forge Performance Tee</h4>
+            <p class="desc">Japanese cotton jersey</p>
+          </div>
+          <span class="price">$120</span>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1595078475328-9ab0b7c2a2c7?w=600&q=85" alt="Obsidian Track Pants">
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Obsidian Track Pants</h4>
+            <p class="desc">Italian brushed fleece</p>
+          </div>
+          <span class="price">$260</span>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1594489428504-ee0b3cb68c25?w=600&q=85" alt="Heritage Hoodie">
+          <span class="badge">Best Seller</span>
+          <div class="product-card-actions">
+            <a href="#" class="act-primary">Quick View</a>
+            <a href="#" class="act-secondary">+ Add</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div>
+            <h4>Heritage Hoodie</h4>
+            <p class="desc">Heavyweight French terry</p>
+          </div>
+          <span class="price">$280</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Promotional Banner: Treadmill ─── -->
+<section class="promo-banner" id="promo">
+  <div class="promo-bg" style="background: url('https://images.unsplash.com/photo-1576678927484-cc907957088c?w=1400&q=85') center/cover no-repeat;"></div>
+  <div class="promo-overlay"></div>
+  <div class="promo-content fade-in">
+    <p class="section-label" style="--gold:#fff;">2026 Flagship</p>
+    <h2 class="promo-title">StarKGear <em>Pro Runner</em> Treadmill</h2>
+    <p class="promo-desc">Commercial-grade precision engineering meets Italian design. 22" HD touchscreen, shock-absorbing FlexDeck suspension, 0-22% incline, WhisperDrive motor. Train like the elite.</p>
+    <div class="promo-specs">
+      <div class="promo-spec"><strong>22"</strong><span>Touchscreen</span></div>
+      <div class="promo-spec"><strong>4.0 CHP</strong><span>Motor</span></div>
+      <div class="promo-spec"><strong>0-22%</strong><span>Incline</span></div>
+      <div class="promo-spec"><strong>14 MPH</strong><span>Top Speed</span></div>
+    </div>
+    <div>
+      <a href="#" class="btn btn-primary">Pre-Order Now</a>
+      <a href="#" class="btn btn-outline">View Specs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Brand Story ─── -->
+<section class="story" id="story">
+  <div class="story-image fade-in-left"></div>
+  <div class="story-content fade-in-right">
+    <p class="section-label">Our Legacy</p>
+    <h2 class="section-title">Forged in<br>Motion</h2>
+    <p>Born from the belief that what you use should never compromise what you achieve. StarKGear was founded in 2018 by elite athletes and fitness engineers who refused to choose between performance and refinement.</p>
+    <p>Every weld, every bearing, every interface is deliberate. We engineer our cardio and strength equipment to the same tolerances as luxury automobiles — from the whisper-quiet motors of our treadmills to the silk-smooth magnetic resistance of our spin bikes. This is not fitness equipment. This is precision machinery for the human body.</p>
+    <p class="story-signature">— For those who demand more.</p>
+  </div>
+</section>
+
+<!-- ─── Features ─── -->
+<section class="features fade-in" id="features">
+  <div class="container">
+    <p class="section-label">Why StarKGear</p>
+    <h2 class="section-title">Engineered Without Compromise</h2>
+    <div class="feat-grid">
+      <div class="feat-card fade-in">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Premium Materials</h3>
+        <p>Japanese merino, Italian nylon, Swiss透气膜 — sourced from the world's finest mills. Tested beyond industry standards.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2L4 18h4l4-8 3 7h6L16 10l4-6.54z"/></svg>
+        </div>
+        <h3>Artisan Craft</h3>
+        <p>Each piece is cut and assembled by master seamstresses. Flatlock stitching, reinforced gussets, bonded hems — no shortcuts.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Lifetime Guarantee</h3>
+        <p>Built to outlast you. If your StarKGear fails due to craftsmanship, we repair or replace it. No questions, no receipt needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Testimonials ─── -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <p class="section-label fade-in">Voices</p>
+    <h2 class="section-title fade-in">What Our Community Says</h2>
+    <div class="testimonial-track" id="testimonialTrack">
+      <div class="testimonial-slide fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The Apex jacket is the single best piece of training gear I've ever owned. It moves like a second skin and looks sharp enough for dinner after the gym."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=100&q=85" alt="">
+          <div>
+            <strong>Marcus Chen</strong>
+            <span>Professional Triathlete</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Most 'luxury athletic wear' is a marketing gimmick. StarKGear actually delivers. The materials speak for themselves — I've worn mine through two seasons and it still looks new."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=85" alt="">
+          <div>
+            <strong>Elena Vasquez</strong>
+            <span>Olympic Fencer</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Finally — a brand that understands refinement and performance are not mutually exclusive. The Heritage Hoodie is my daily uniform. Worth every penny."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=85" alt="">
+          <div>
+            <strong>David Park</strong>
+            <span>Designer & Marathon Runner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots">
+      <span class="testimonial-dot active" data-index="0"></span>
+      <span class="testimonial-dot" data-index="1"></span>
+      <span class="testimonial-dot" data-index="2"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Newsletter ─── -->
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <p class="section-label fade-in">Stay Connected</p>
+    <h2 class="section-title fade-in">Join the Inner Circle</h2>
+    <p class="section-desc" style="margin: 0 auto; text-align: center;">Be the first to receive exclusive drops, private collection previews, and members-only pricing.</p>
+    <form class="newsletter-form fade-in" onsubmit="event.preventDefault(); alert('Thank you for subscribing to StarKGear. You will receive an exclusive welcome offer shortly.')">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">StarK<span>Gear</span></a>
+      <p>Luxury sportswear for those who demand more from themselves and what they wear. Engineered without compromise.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.41 2.87 8.17 6.84 9.49-.09-.8-.18-2.04.04-2.92.2-.79 1.28-5.05 1.28-5.05s-.33-.66-.33-1.63c0-1.53.89-2.67 2-2.67.94 0 1.39.7 1.39 1.55 0 .95-.6 2.36-.92 3.67-.26 1.1.55 2 1.64 2 1.96 0 3.47-2.07 3.47-5.05 0-2.64-1.9-4.49-4.61-4.49-3.14 0-4.98 2.36-4.98 4.79 0 .95.36 1.97.82 2.52a.33.33 0 0 1 .08.32l-.31 1.24c-.05.2-.16.24-.36.15-1.35-.63-2.2-2.6-2.2-4.18 0-3.4 2.47-6.53 7.13-6.53 3.74 0 6.65 2.67 6.65 6.23 0 3.72-2.34 6.71-5.6 6.71-1.09 0-2.12-.57-2.47-1.24l-.67 2.56c-.24.94-.9 2.12-1.34 2.84A9.95 9.95 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Men's Collection</a></li>
+        <li><a href="#">Women's Collection</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Limited Edition</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Stockists</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 StarKGear. All rights reserved.</p>
+    <p>Privacy Policy &middot; Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+/* ─── Nav scroll effect ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ─── Parallax hero ─── */
+window.addEventListener('scroll', () => {
+  const bg = document.getElementById('heroBg');
+  if (bg) {
+    const offset = window.scrollY * 0.4;
+    bg.style.transform = `scale(1.05) translateY(${offset}px)`;
+  }
+});
+
+/* ─── Scroll fade-in animations ─── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+});
+
+/* ─── Testimonial Carousel ─── */
+let currentTestimonial = 0;
+const track = document.getElementById('testimonialTrack');
+const dots = document.querySelectorAll('.testimonial-dot');
+const slides = document.querySelectorAll('.testimonial-slide');
+
+function showTestimonial(index) {
+  currentTestimonial = index;
+  track.style.transform = `translateX(-${index * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === index));
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => showTestimonial(parseInt(dot.dataset.index)));
+});
+
+setInterval(() => {
+  showTestimonial((currentTestimonial + 1) % slides.length);
+}, 5000);
+
+/* ─── Mobile hamburger menu ─── */
+document.querySelector('.hamburger')?.addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  if (links.style.display === 'flex') {
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '80px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(10,10,10,0.98)';
+    links.style.padding = '24px';
+    links.style.gap = '20px';
+  }
+});
+</script>
+</body>
+</html>
